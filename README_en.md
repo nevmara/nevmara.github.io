@@ -50,8 +50,8 @@ This repository hosts the official web address that presents developer identity,
 │  ├─ apple-touch-icon.png
 │  ├─ icon-192.png
 │  ├─ icon-512.png
+│  ├─ icon-maskable-512.png
 │  ├─ og-image.jpg
-│  ├─ og-image.webp
 │  ├─ vakitler.webp
 │  ├─ kelamullah.webp
 │  ├─ hadis.webp
@@ -105,7 +105,7 @@ To open the page with the "App Privacy Policies" modal already visible, use one 
 
 - Main content/UI: `index.html`
 - Privacy texts: `PRIVACY_tr.md`, `PRIVACY_en.md`
-- Social preview image: `images/og-image.webp`
+- Social preview image: `images/og-image.jpg`
 - App card assets: corresponding WebP files under `images/`
 - PWA icons: `images/icon-192.png`, `images/icon-512.png`
 

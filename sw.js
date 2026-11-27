@@ -1,14 +1,12 @@
-const CACHE_NAME = 'nevmara-site-v5';
+const CACHE_NAME = 'nevmara-site-v6';
 const APP_SHELL = [
   './',
   './index.html',
-  './404.html',
   './manifest.webmanifest',
   './favicon.ico',
   './assets/css/styles.css',
   './assets/js/marked.min.js',
   './logo.svg',
-  './images/apple-touch-icon.png',
   './PRIVACY_en.md',
   './PRIVACY_tr.md',
   './images/vakitler.webp',
@@ -17,11 +15,7 @@ const APP_SHELL = [
   './images/epilepsi.webp',
   './images/falling.webp',
   './images/great.webp',
-  './images/sudoku.webp',
-  './images/og-image.jpg',
-  './images/og-image.webp',
-  './images/icon-192.png',
-  './images/icon-512.png'
+  './images/sudoku.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -59,8 +53,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', responseClone));
+          if (response.ok && (requestUrl.pathname === '/' || requestUrl.pathname === '/index.html')) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', responseClone));
+          }
           return response;
         })
         .catch(async () => (await caches.match('./index.html')) || (await caches.match('./')))
@@ -68,17 +64,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Stale-While-Revalidate for same-origin static assets and privacy docs
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cachedResponse = await cache.match(event.request);
+      const networkFetch = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            cache.put(event.request, networkResponse.clone());
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
+
       if (cachedResponse) {
+        event.waitUntil(networkFetch);
         return cachedResponse;
       }
 
-      return fetch(event.request).then((networkResponse) => {
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-        return networkResponse;
-      });
+      const networkResponse = await networkFetch;
+      return networkResponse || Response.error();
     })
   );
 });

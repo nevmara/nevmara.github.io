@@ -12,9 +12,8 @@
     <meta name="robots" content="index,follow,max-image-preview:large">
     <link rel="canonical" href="https://nevmara.github.io/">
     
-    <!-- Tarayıcı Tema Renkleri (MD3 Surface Renkleri) -->
-    <meta name="theme-color" content="#FEF7FF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <!-- Tarayıcı Tema Rengi (MD3 Surface) -->
+    <meta name="theme-color" id="theme-color-meta" content="#FEF7FF">
 
     <!-- Open Graph / Paylaşım Kartları -->
     <meta property="og:type" content="website">
@@ -66,6 +65,7 @@
       "logo": "https://nevmara.github.io/logo.svg",
       "description": "Nevmara Software - Dijital dünyada anlamlı izler bırakan bağımsız yazılım stüdyosu.",
       "sameAs": [
+        "https://play.google.com/store/apps/dev?id=7093328901397114353",
         "https://x.com/nevmarasoftware",
         "https://www.youtube.com/@nevmara"
       ]
@@ -75,54 +75,54 @@
     <!-- Material Design 3 Değişkenleri ve Temel Stiller -->
     <style>
         :root {
-            /* Light Theme MD3 Tokens */
-            --md-sys-color-primary: #6750A4;
-            --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-primary-container: #EADDFF;
-            --md-sys-color-on-primary-container: #21005D;
+            color-scheme: light;
+            /* Light Theme MD3 Tokens (RGB channels for Tailwind alpha support) */
+            --md-sys-color-primary: 103 80 164;
+            --md-sys-color-on-primary: 255 255 255;
+            --md-sys-color-primary-container: 234 221 255;
+            --md-sys-color-on-primary-container: 33 0 93;
 
-            --md-sys-color-surface: #FEF7FF;
-            --md-sys-color-on-surface: #1D1B20;
-            --md-sys-color-on-surface-variant: #49454F;
-            
-            --md-sys-color-surface-container-low: #F7F2FA;
-            --md-sys-color-surface-container: #F3EDF7;
-            --md-sys-color-surface-container-high: #ECE6F0;
-            --md-sys-color-surface-container-highest: #E6E0E9;
-            
-            --md-sys-color-inverse-surface: #313033;
-            --md-sys-color-inverse-on-surface: #F4EFF4;
-            
-            --md-sys-color-outline-variant: #CAC4D0;
+            --md-sys-color-surface: 254 247 255;
+            --md-sys-color-on-surface: 29 27 32;
+            --md-sys-color-on-surface-variant: 73 69 79;
+
+            --md-sys-color-surface-container-low: 247 242 250;
+            --md-sys-color-surface-container: 243 237 247;
+            --md-sys-color-surface-container-high: 236 230 240;
+            --md-sys-color-surface-container-highest: 230 224 233;
+
+            --md-sys-color-inverse-surface: 49 48 51;
+            --md-sys-color-inverse-on-surface: 244 239 244;
+
+            --md-sys-color-outline-variant: 202 196 208;
         }
 
         .dark {
-            /* Dark Theme MD3 Tokens */
-            --md-sys-color-primary: #D0BCFF;
-            --md-sys-color-on-primary: #381E72;
-            --md-sys-color-primary-container: #4F378B;
-            --md-sys-color-on-primary-container: #EADDFF;
+            color-scheme: dark;
+            /* Dark Theme MD3 Tokens (RGB channels for Tailwind alpha support) */
+            --md-sys-color-primary: 208 188 255;
+            --md-sys-color-on-primary: 56 30 114;
+            --md-sys-color-primary-container: 79 55 139;
+            --md-sys-color-on-primary-container: 234 221 255;
 
-            --md-sys-color-surface: #141218;
-            --md-sys-color-on-surface: #E6E1E5;
-            --md-sys-color-on-surface-variant: #CAC4D0;
-            
-            --md-sys-color-surface-container-low: #1D1B20;
-            --md-sys-color-surface-container: #211F26;
-            --md-sys-color-surface-container-high: #2B2930;
-            --md-sys-color-surface-container-highest: #36343B;
-            
-            --md-sys-color-inverse-surface: #E6E1E5;
-            --md-sys-color-inverse-on-surface: #313033;
-            
-            --md-sys-color-outline-variant: #49454F;
+            --md-sys-color-surface: 20 18 24;
+            --md-sys-color-on-surface: 230 225 229;
+            --md-sys-color-on-surface-variant: 202 196 208;
+
+            --md-sys-color-surface-container-low: 29 27 32;
+            --md-sys-color-surface-container: 33 31 38;
+            --md-sys-color-surface-container-high: 43 41 48;
+            --md-sys-color-surface-container-highest: 54 52 59;
+
+            --md-sys-color-inverse-surface: 230 225 229;
+            --md-sys-color-inverse-on-surface: 49 48 51;
+
+            --md-sys-color-outline-variant: 73 69 79;
         }
 
         body {
-            background-color: var(--md-sys-color-surface);
-            color: var(--md-sys-color-on-surface);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
+            background-color: rgb(var(--md-sys-color-surface));
+            color: rgb(var(--md-sys-color-on-surface));
             transition: background-color 0.5s cubic-bezier(0.2, 0, 0, 1), color 0.5s ease;
             overflow-x: hidden;
         }
@@ -157,9 +157,10 @@
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
-        ::selection {
-            background-color: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
+        /* Modal Kaydırma Çubuğu */
+        .modal-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgb(var(--md-sys-color-outline-variant)) transparent;
         }
 
         /* Modal / Bottom Sheet Animasyonları */
@@ -179,6 +180,8 @@
     <script>
         if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+            const themeMeta = document.getElementById('theme-color-meta');
+            if (themeMeta) themeMeta.setAttribute('content', '#141218');
         }
     </script>
 </head>
@@ -189,8 +192,8 @@
     </a>
 
     <header class="max-w-7xl mx-auto px-6 md:px-12 pt-6 flex justify-end items-center gap-2 relative z-20">
-        <button id="lang-toggle" class="text-xs font-bold uppercase tracking-widest text-md-primary hover:text-md-onSurface transition-colors px-3 py-1.5 md-state-layer rounded-md" aria-label="İngilizceye geç">EN</button>
-        <button id="theme-toggle" class="text-md-onSurfaceVariant hover:text-md-primary transition-colors md-state-layer rounded-full p-2" aria-label="Temayı Değiştir">
+        <button id="lang-toggle" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-xs font-bold uppercase tracking-widest text-md-primary hover:text-md-onSurface transition-colors px-3 md-state-layer rounded-full" aria-label="İngilizceye geç">EN</button>
+        <button id="theme-toggle" class="w-11 h-11 inline-flex items-center justify-center text-md-onSurfaceVariant hover:text-md-primary transition-colors md-state-layer rounded-full" aria-label="Temayı Değiştir">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
             </svg>
@@ -208,137 +211,159 @@
             <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-light tracking-tight leading-snug text-md-onSurface" data-i18n="hero-slogan">
                 Dijital dünyada anlamlı izler bırakıyoruz.
             </h1>
+            <p data-i18n="hero-subtitle" class="mt-3 text-sm sm:text-base text-md-onSurfaceVariant font-medium">
+                Bağımsız Android uygulama ve oyun stüdyosu.
+            </p>
         </section>
 
         <!-- Projects Section -->
-        <section id="apps" class="max-w-7xl mx-auto py-8 md:py-12 scroll-mt-20">
+        <section id="apps" class="max-w-7xl mx-auto py-8 md:py-12">
             <h2 data-i18n="projects-title" class="sr-only">
                 Projelerimiz
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 <!-- Vakitler -->
-                <div class="md-card bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
+                <a href="https://play.google.com/store/apps/details?id=com.nevmara.vakitler" target="_blank" rel="noopener noreferrer" class="group md-card md-state-layer bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/40 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary">
                     <div>
-                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Vakitler</h3>
+                        <span data-i18n="cat-vakitler" class="inline-block text-[11px] font-semibold tracking-wide text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full mb-4">Android · İbadet</span>
+                        <h3 data-i18n="vakitler-title" class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Vakitler</h3>
                         <p data-i18n="vakitler-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
                             Namaz vakti uygulamamız, günlük ibadetlerinizi eksiksiz ve kolayca takip etmenize yardımcı olmak için kapsamlı özelliklerle donatılmıştır.
                         </p>
                     </div>
                     <div class="flex items-end justify-between mt-8">
-                        <a href="https://play.google.com/store/apps/details?id=com.nevmara.vakitler" class="md-state-layer text-sm font-bold text-md-primary transition-colors flex items-center gap-1 rounded-full py-2 px-4 -ml-4" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="vakitler-cta">Google Play'de İncele</span> <span>&rarr;</span>
-                        </a>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
-                             <img src="images/vakitler.webp" alt="Vakitler Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover bg-black" loading="lazy" decoding="async">
+                        <span class="text-sm font-bold text-md-primary flex items-center gap-1.5 min-h-[44px]">
+                            <span data-i18n="cta-play">Google Play'de İncele</span>
+                            <span aria-hidden="true" class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                        </span>
+                        <div class="w-16 h-16 shrink-0 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
+                            <img src="images/vakitler.webp" alt="Vakitler Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Kur'an-ı Kerim -->
-                <div class="md-card bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
+                <a href="https://play.google.com/store/apps/details?id=com.nevmara.kelamullah" target="_blank" rel="noopener noreferrer" class="group md-card md-state-layer bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/40 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary">
                     <div>
-                        <h3 data-i18n="kelamullah-title" class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Kur'an-ı Kerim</h3>
+                        <span data-i18n="cat-kelamullah" class="inline-block text-[11px] font-semibold tracking-wide text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full mb-4">Android · İbadet</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Kur'an-ı Kerim</h3>
                         <p data-i18n="kelamullah-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
                             Kur'an-ı Kerim okuyun, dinleyin ve kelime analizleriyle anlamını keşfedin. Karşılaştırmalı meal, sesli tilavet ve çevrimdışı erişim bir arada.
                         </p>
                     </div>
                     <div class="flex items-end justify-between mt-8">
-                        <a href="https://play.google.com/store/apps/details?id=com.nevmara.kelamullah" class="md-state-layer text-sm font-bold text-md-primary transition-colors flex items-center gap-1 rounded-full py-2 px-4 -ml-4" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="kelamullah-cta">Google Play'de İncele</span> <span>&rarr;</span>
-                        </a>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
-                             <img src="images/kelamullah.webp" alt="Kur'an-ı Kerim Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+                        <span class="text-sm font-bold text-md-primary flex items-center gap-1.5 min-h-[44px]">
+                            <span data-i18n="cta-play">Google Play'de İncele</span>
+                            <span aria-hidden="true" class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                        </span>
+                        <div class="w-16 h-16 shrink-0 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
+                            <img src="images/kelamullah.webp" alt="Kur'an-ı Kerim Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Kütüb-i Sitte -->
-                <div class="md-card bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
+                <a href="https://play.google.com/store/apps/details?id=com.nevmara.hadis" target="_blank" rel="noopener noreferrer" class="group md-card md-state-layer bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/40 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary">
                     <div>
-                        <h3 data-i18n="hadis-title" class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Kütüb-i Sitte</h3>
+                        <span data-i18n="cat-hadis" class="inline-block text-[11px] font-semibold tracking-wide text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full mb-4">Android · Kaynak</span>
+                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Kütüb-i Sitte</h3>
                         <p data-i18n="hadis-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
                             İslam dünyasının en muteber hadis kaynaklarını bir araya getiren külliyata çevrimdışı erişin; gelişmiş arama ve sade arayüzle hadisleri inceleyin.
                         </p>
                     </div>
                     <div class="flex items-end justify-between mt-8">
-                        <a href="https://play.google.com/store/apps/details?id=com.nevmara.hadis" class="md-state-layer text-sm font-bold text-md-primary transition-colors flex items-center gap-1 rounded-full py-2 px-4 -ml-4" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="hadis-cta">Google Play'de İncele</span> <span>&rarr;</span>
-                        </a>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
-                             <img src="images/hadis.webp" alt="Kütüb-i Sitte Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+                        <span class="text-sm font-bold text-md-primary flex items-center gap-1.5 min-h-[44px]">
+                            <span data-i18n="cta-play">Google Play'de İncele</span>
+                            <span aria-hidden="true" class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                        </span>
+                        <div class="w-16 h-16 shrink-0 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
+                            <img src="images/hadis.webp" alt="Kütüb-i Sitte Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Epilepsi Günlüğü -->
-                <div class="md-card bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
+                <a href="https://play.google.com/store/apps/details?id=com.nevmara.epilepsi" target="_blank" rel="noopener noreferrer" class="group md-card md-state-layer bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/40 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary">
                     <div>
+                        <span data-i18n="cat-epilepsi" class="inline-block text-[11px] font-semibold tracking-wide text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full mb-4">Android · Sağlık</span>
                         <h3 data-i18n="epilepsi-title" class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Epilepsi Günlüğü</h3>
                         <p data-i18n="epilepsi-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
                             Nöbet süresini tek dokunuşla kaydedin, ilaç hatırlatıcılarını takip edin ve takvim analizleriyle sürecinizi güvenle yönetin.
                         </p>
                     </div>
                     <div class="flex items-end justify-between mt-8">
-                        <a href="https://play.google.com/store/apps/details?id=com.nevmara.epilepsi" class="md-state-layer text-sm font-bold text-md-primary transition-colors flex items-center gap-1 rounded-full py-2 px-4 -ml-4" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="epilepsi-cta">Google Play'de İncele</span> <span>&rarr;</span>
-                        </a>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
-                             <img src="images/epilepsi.webp" alt="Epilepsi Günlüğü Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+                        <span class="text-sm font-bold text-md-primary flex items-center gap-1.5 min-h-[44px]">
+                            <span data-i18n="cta-play">Google Play'de İncele</span>
+                            <span aria-hidden="true" class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                        </span>
+                        <div class="w-16 h-16 shrink-0 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
+                            <img src="images/epilepsi.webp" alt="Epilepsi Günlüğü Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
-                </div>
+                </a>
 
                 <!-- Sudoku -->
-                <div class="md-card bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
+                <a href="https://play.google.com/store/apps/details?id=com.nevmara.sudoku" target="_blank" rel="noopener noreferrer" class="group md-card md-state-layer bg-md-surfaceContainerLow hover:bg-md-surfaceContainer rounded-md-card p-8 border border-md-outlineVariant/40 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary">
                     <div>
+                        <span data-i18n="cat-sudoku" class="inline-block text-[11px] font-semibold tracking-wide text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-2.5 py-1 rounded-full mb-4">Android · Bulmaca</span>
                         <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface">Sudoku</h3>
                         <p data-i18n="sudoku-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
-                            Zihninizi dinlendirin ve mantığınızı geliştirin! Sudoku, her yaştan bulmaca sever için tasarlanmış, modern ve kullanıcı dostu bir arayüze sahip klasik bir sayı bulmaca oyunudur.
+                            Her yaştan bulmaca sever için tasarlanmış, modern ve sade arayüzlü klasik sayı bulmaca oyunuyla zihninizi dinlendirin ve mantığınızı geliştirin.
                         </p>
                     </div>
                     <div class="flex items-end justify-between mt-8">
-                        <a href="https://play.google.com/store/apps/details?id=com.nevmara.sudoku" class="md-state-layer text-sm font-bold text-md-primary transition-colors flex items-center gap-1 rounded-full py-2 px-4 -ml-4" target="_blank" rel="noopener noreferrer">
-                            <span data-i18n="sudoku-cta">Google Play'de İncele</span> <span>&rarr;</span>
-                        </a>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
-                             <img src="images/sudoku.webp" alt="Sudoku Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+                        <span class="text-sm font-bold text-md-primary flex items-center gap-1.5 min-h-[44px]">
+                            <span data-i18n="cta-play">Google Play'de İncele</span>
+                            <span aria-hidden="true" class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                        </span>
+                        <div class="w-16 h-16 shrink-0 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1">
+                            <img src="images/sudoku.webp" alt="Sudoku Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
                         </div>
                     </div>
-                </div>
+                </a>
+            </div>
 
-                <!-- Falling Animals (Geçici Olarak Mağaza Dışı) -->
-                <div class="bg-md-surfaceContainerLow rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface opacity-60">Falling Animals</h3>
-                        <p data-i18n="falling-desc" class="text-sm text-md-onSurfaceVariant opacity-60 leading-relaxed font-medium">
-                            Dünyada yaşanacak yer kalmayınca hayvanlar bulutlara sığındı. Ancak bir sorun var: hayvanlar bulutlardan düşmeye başlıyor!
-                        </p>
-                    </div>
-                    <div class="flex items-end justify-between mt-8">
-                        <span aria-disabled="true" class="text-sm font-bold text-md-onSurfaceVariant opacity-60 flex items-center gap-1 py-2">
-                            <span data-i18n="falling-cta">Geçici Olarak Mağaza Dışı</span>
-                        </span>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1 opacity-60 grayscale">
-                             <img src="images/falling.webp" alt="Falling Animals Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+            <!-- Archive / Temporarily Unavailable Games -->
+            <div class="mt-12 pt-10 border-t border-md-outlineVariant/30">
+                <h2 data-i18n="archive-title" class="text-xs font-bold uppercase tracking-widest text-md-onSurfaceVariant mb-6">
+                    Geçici Olarak Mağaza Dışı
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Falling Animals -->
+                    <div class="p-6 sm:p-7 rounded-md-card bg-md-surfaceContainerLow/70 border border-dashed border-md-outlineVariant/50 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-2xl font-semibold mb-2.5 text-md-onSurface/80">Falling Animals</h3>
+                            <p data-i18n="falling-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
+                                Dünyada yaşanacak yer kalmayınca hayvanlar bulutlara sığındı. Ancak bir sorun var: hayvanlar bulutlardan düşmeye başlıyor!
+                            </p>
+                        </div>
+                        <div class="flex items-end justify-between mt-6">
+                            <span aria-disabled="true" data-i18n="cta-unavailable" class="inline-flex items-center text-xs font-semibold text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-3 py-1.5 rounded-full">
+                                Geçici Olarak Mağaza Dışı
+                            </span>
+                            <div class="w-14 h-14 shrink-0 rounded-[18px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1 grayscale opacity-75">
+                                <img src="images/falling.webp" alt="Falling Animals Logo" width="56" height="56" class="w-full h-full rounded-[12px] object-cover" loading="lazy" decoding="async">
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Great Ghost (Geçici Olarak Mağaza Dışı) -->
-                <div class="bg-md-surfaceContainerLow rounded-md-card p-8 border border-md-outlineVariant/20 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-display text-2xl md:text-3xl font-semibold mb-3 text-md-onSurface opacity-60">Great Ghost</h3>
-                        <p data-i18n="ghost-desc" class="text-sm text-md-onSurfaceVariant opacity-60 leading-relaxed font-medium">
-                            Great Ghost ile heyecan verici bir maceraya atılın! Zorlu sütunlar arasında gezinen oyuncu bir hayalete rehberlik edin.
-                        </p>
-                    </div>
-                    <div class="flex items-end justify-between mt-8">
-                        <span aria-disabled="true" class="text-sm font-bold text-md-onSurfaceVariant opacity-60 flex items-center gap-1 py-2">
-                            <span data-i18n="ghost-cta">Geçici Olarak Mağaza Dışı</span>
-                        </span>
-                        <div class="w-16 h-16 rounded-[20px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1 opacity-60 grayscale">
-                             <img src="images/great.webp" alt="Great Ghost Logo" width="64" height="64" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async">
+                    <!-- Great Ghost -->
+                    <div class="p-6 sm:p-7 rounded-md-card bg-md-surfaceContainerLow/70 border border-dashed border-md-outlineVariant/50 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-2xl font-semibold mb-2.5 text-md-onSurface/80">Great Ghost</h3>
+                            <p data-i18n="ghost-desc" class="text-sm text-md-onSurfaceVariant leading-relaxed font-medium">
+                                Great Ghost ile heyecan verici bir maceraya atılın! Zorlu sütunlar arasında gezinen oyuncu bir hayalete rehberlik edin.
+                            </p>
+                        </div>
+                        <div class="flex items-end justify-between mt-6">
+                            <span aria-disabled="true" data-i18n="cta-unavailable" class="inline-flex items-center text-xs font-semibold text-md-onSurfaceVariant bg-md-surfaceContainerHigh px-3 py-1.5 rounded-full">
+                                Geçici Olarak Mağaza Dışı
+                            </span>
+                            <div class="w-14 h-14 shrink-0 rounded-[18px] overflow-hidden shadow-sm bg-md-surfaceContainerHighest p-1 grayscale opacity-75">
+                                <img src="images/great.webp" alt="Great Ghost Logo" width="56" height="56" class="w-full h-full rounded-[12px] object-cover" loading="lazy" decoding="async">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -347,67 +372,71 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-md-surfaceContainerLow py-16 px-6 md:px-12 mt-12 relative z-10 border-t border-md-outlineVariant/20" id="contact">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+    <footer class="bg-md-surfaceContainerLow py-16 px-6 md:px-12 mt-12 relative z-10 border-t border-md-outlineVariant/30" id="contact">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-12">
             <div class="max-w-xs">
-                <h4 class="font-display text-3xl font-bold text-md-primary flex items-center gap-2">
+                <div class="font-display text-3xl font-bold text-md-primary flex items-center gap-2">
                     <img src="logo.svg" alt="Nevmara Logo" width="24" height="24" class="w-6 h-6 rounded-md">
                     NEVMARA
-                </h4>
+                </div>
             </div>
             
-            <div class="w-full md:w-auto flex flex-col sm:flex-row gap-10 md:gap-20">
-                <div class="space-y-4 w-full md:w-auto">
-                    <h5 data-i18n="footer-contact" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">İletişim</h5>
-                    <ul class="text-base space-y-3 text-md-onSurfaceVariant font-medium">
-                        <li><a href="mailto:nevmara@outlook.com" data-i18n="footer-email" class="hover:text-md-primary transition-colors flex items-center gap-2">E-Posta Gönder</a></li>
+            <div class="w-full lg:w-auto grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-row gap-8 sm:gap-10 lg:gap-16">
+                <div class="space-y-2 w-full md:w-auto">
+                    <h2 data-i18n="footer-contact" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">İletişim</h2>
+                    <ul class="text-base space-y-0.5 text-md-onSurfaceVariant font-medium">
+                        <li class="flex items-center gap-1">
+                            <a href="mailto:nevmara@outlook.com" class="hover:text-md-primary transition-colors inline-flex items-center min-h-[44px]">nevmara@outlook.com</a>
+                            <button id="copy-email-btn" type="button" class="w-11 h-11 inline-flex items-center justify-center rounded-full text-md-onSurfaceVariant hover:text-md-primary md-state-layer transition-colors shrink-0" aria-label="E-posta adresini kopyala">
+                                <svg id="copy-email-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                            <span id="copy-email-feedback" role="status" aria-live="polite" class="text-xs font-semibold text-md-primary hidden"></span>
+                        </li>
                     </ul>
                 </div>
-                <div class="space-y-4 w-full md:w-auto">
-                    <h5 data-i18n="footer-social" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">Bizi Takip Edin</h5>
-                    <ul class="text-base space-y-3 text-md-onSurfaceVariant font-medium">
-                        <li><a href="https://x.com/nevmarasoftware" target="_blank" rel="noopener noreferrer" class="hover:text-md-primary transition-colors flex items-center gap-2">X <span class="text-xs opacity-50">(Twitter)</span></a></li>
-                        <li><a href="https://www.youtube.com/@nevmara" target="_blank" rel="noopener noreferrer" class="hover:text-md-primary transition-colors">YouTube</a></li>
+                <div class="space-y-2 w-full md:w-auto">
+                    <h2 data-i18n="footer-social" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">Bizi Takip Edin</h2>
+                    <ul class="text-base space-y-0.5 text-md-onSurfaceVariant font-medium">
+                        <li><a href="https://play.google.com/store/apps/dev?id=7093328901397114353" target="_blank" rel="noopener noreferrer" class="hover:text-md-primary transition-colors inline-flex items-center min-h-[44px]">Google Play</a></li>
+                        <li><a href="https://x.com/nevmarasoftware" target="_blank" rel="noopener noreferrer" class="hover:text-md-primary transition-colors inline-flex items-center min-h-[44px]">X</a></li>
+                        <li><a href="https://www.youtube.com/@nevmara" target="_blank" rel="noopener noreferrer" class="hover:text-md-primary transition-colors inline-flex items-center min-h-[44px]">YouTube</a></li>
                     </ul>
                 </div>
-                <div class="space-y-4 w-full md:w-auto">
-                    <h5 data-i18n="footer-docs" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">Yasal Belgeler</h5>
-                    <ul class="text-base space-y-3 text-md-onSurfaceVariant font-medium">
-                        <li><button id="open-privacy" data-i18n="footer-privacy" class="hover:text-md-primary transition-colors text-left">Uygulama Gizlilik Politikaları</button></li>
+                <div class="space-y-2 w-full md:w-auto">
+                    <h2 data-i18n="footer-docs" class="text-sm font-bold uppercase tracking-widest text-md-onSurface mb-2">Yasal Belgeler</h2>
+                    <ul class="text-base space-y-0.5 text-md-onSurfaceVariant font-medium">
+                        <li><button id="open-privacy" data-i18n="footer-privacy" class="hover:text-md-primary transition-colors text-left inline-flex items-center min-h-[44px]">Uygulama Gizlilik Politikaları</button></li>
                     </ul>
                 </div>
             </div>
         </div>
-        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-md-outlineVariant/20 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-md-outlineVariant/30 flex flex-col md:flex-row justify-between items-center gap-4">
             <p class="text-sm text-md-onSurfaceVariant font-semibold tracking-wide">© 2026 Nevmara Software</p>
         </div>
     </footer>
 
     <!-- MD3 Dialog / Bottom Sheet for Privacy -->
     <div id="privacy-modal" class="fixed inset-0 z-[100] hidden items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
-        <div class="absolute inset-0 bg-md-inverseSurface/40 backdrop-blur-sm modal-backdrop-anim opacity-0" id="modal-backdrop"></div>
+        <div class="absolute inset-0 bg-black/45 dark:bg-black/65 backdrop-blur-sm modal-backdrop-anim opacity-0" id="modal-backdrop"></div>
         
         <!-- Modal İçeriği -->
-        <div id="modal-panel" class="relative bg-md-surfaceContainerHigh w-full sm:max-w-3xl sm:rounded-md-modal rounded-t-[36px] md-elevation-3 overflow-hidden transform translate-y-full transition-transform duration-500 cubic-bezier(0.2, 0, 0, 1) flex flex-col max-h-[92vh]">
-            <div class="px-8 sm:px-12 pt-8 sm:pt-10 pb-6 flex justify-between items-start sm:items-center sticky top-0 bg-md-surfaceContainerHigh/90 backdrop-blur-md z-10 border-b border-md-outlineVariant/10">
-                <div>
-                    <h3 id="privacy-modal-title" data-i18n="modal-privacy-title" class="font-display text-3xl font-bold text-md-onSurface">Uygulama Gizlilik Politikaları</h3>
+        <div id="modal-panel" class="relative bg-md-surfaceContainerHigh w-full sm:max-w-3xl sm:rounded-md-modal rounded-t-[36px] md-elevation-3 overflow-hidden transform translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)] flex flex-col max-h-[92vh]">
+            <div class="px-6 sm:px-12 pt-7 sm:pt-10 pb-5 sm:pb-6 flex justify-between items-start sm:items-center gap-4 sticky top-0 bg-md-surfaceContainerHigh/95 backdrop-blur-md z-10 border-b border-md-outlineVariant/30">
+                <div class="min-w-0">
+                    <h2 id="privacy-modal-title" data-i18n="modal-privacy-title" class="font-display text-2xl sm:text-3xl font-bold text-md-onSurface leading-tight">Uygulama Gizlilik Politikaları</h2>
                     <p data-i18n="modal-scope-note" class="text-sm font-medium text-md-onSurfaceVariant mt-2">Bu metinler web sitesi için değil, Nevmara mobil uygulamaları için geçerlidir.</p>
                 </div>
-                <button id="close-privacy-btn" class="md-state-layer rounded-full p-2.5 bg-md-surfaceContainerHighest text-md-onSurface hover:text-md-primary hover:bg-md-primaryContainer transition-colors mt-1 sm:mt-0" aria-label="Kapat">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <button id="close-privacy-btn" class="shrink-0 w-11 h-11 inline-flex items-center justify-center md-state-layer rounded-full bg-md-surfaceContainerHighest text-md-onSurface hover:text-md-primary hover:bg-md-primaryContainer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-md-primary" aria-label="Kapat">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
             
-            <div class="px-8 sm:px-12 py-8 overflow-y-auto overscroll-contain">
-                <div id="privacy-content-area" class="prose prose-sm sm:prose-base dark:prose-invert max-w-none text-md-onSurfaceVariant font-medium prose-headings:font-display prose-headings:font-bold prose-headings:text-md-onSurface prose-a:text-md-primary prose-a:no-underline hover:prose-a:underline prose-p:leading-relaxed">
-                    <div class="flex items-center gap-3 animate-pulse text-md-primary">
-                        <div class="w-5 h-5 border-2 border-md-primary border-t-transparent rounded-full animate-spin"></div>
-                        <span data-i18n="modal-loading">Belge sunucudan alınıyor...</span>
-                    </div>
-                </div>
+            <div class="px-6 sm:px-12 py-8 overflow-y-auto overscroll-contain modal-scroll">
+                <div id="privacy-content-area" class="prose prose-sm sm:prose-base dark:prose-invert max-w-none text-md-onSurfaceVariant font-medium prose-headings:font-display prose-headings:font-bold prose-headings:text-md-onSurface prose-a:text-md-primary prose-a:no-underline hover:prose-a:underline prose-p:leading-relaxed"></div>
             </div>
         </div>
     </div>
@@ -417,28 +446,31 @@
         // --- Çeviri Sistemi ---
         const translations = {
             tr: {
+                "meta-description": "Nevmara Software - Dijital dünyada anlamlı izler bırakan bağımsız yazılım stüdyosu.",
                 "skip-content": "İçeriğe geç",
                 "hero-slogan": "Dijital dünyada anlamlı izler bırakıyoruz.",
+                "hero-subtitle": "Bağımsız Android uygulama ve oyun stüdyosu.",
                 "projects-title": "Projelerimiz",
+                "cat-vakitler": "Android · İbadet",
+                "cat-kelamullah": "Android · İbadet",
+                "cat-hadis": "Android · Kaynak",
+                "cat-epilepsi": "Android · Sağlık",
+                "cat-sudoku": "Android · Bulmaca",
+                "vakitler-title": "Vakitler",
                 "vakitler-desc": "Namaz vakti uygulamamız, günlük ibadetlerinizi eksiksiz ve kolayca takip etmenize yardımcı olmak için kapsamlı özelliklerle donatılmıştır.",
-                "vakitler-cta": "Google Play'de İncele",
-                "kelamullah-title": "Kur'an-ı Kerim",
                 "kelamullah-desc": "Kur'an-ı Kerim okuyun, dinleyin ve kelime analizleriyle anlamını keşfedin. Karşılaştırmalı meal, sesli tilavet ve çevrimdışı erişim bir arada.",
-                "kelamullah-cta": "Google Play'de İncele",
-                "hadis-title": "Kütüb-i Sitte",
                 "hadis-desc": "İslam dünyasının en muteber hadis kaynaklarını bir araya getiren külliyata çevrimdışı erişin; gelişmiş arama ve sade arayüzle hadisleri inceleyin.",
-                "hadis-cta": "Google Play'de İncele",
                 "epilepsi-title": "Epilepsi Günlüğü",
                 "epilepsi-desc": "Nöbet süresini tek dokunuşla kaydedin, ilaç hatırlatıcılarını takip edin ve takvim analizleriyle sürecinizi güvenle yönetin.",
-                "epilepsi-cta": "Google Play'de İncele",
+                "sudoku-desc": "Her yaştan bulmaca sever için tasarlanmış, modern ve sade arayüzlü klasik sayı bulmaca oyunuyla zihninizi dinlendirin ve mantığınızı geliştirin.",
+                "cta-play": "Google Play'de İncele",
+                "archive-title": "Geçici Olarak Mağaza Dışı",
                 "falling-desc": "Dünyada yaşanacak yer kalmayınca hayvanlar bulutlara sığındı. Ancak bir sorun var: hayvanlar bulutlardan düşmeye başlıyor!",
-                "falling-cta": "Geçici Olarak Mağaza Dışı",
                 "ghost-desc": "Great Ghost ile heyecan verici bir maceraya atılın! Zorlu sütunlar arasında gezinen oyuncu bir hayalete rehberlik edin.",
-                "ghost-cta": "Geçici Olarak Mağaza Dışı",
-                "sudoku-desc": "Zihninizi dinlendirin ve mantığınızı geliştirin! Sudoku, her yaştan bulmaca sever için tasarlanmış, modern ve kullanıcı dostu bir arayüze sahip klasik bir sayı bulmaca oyunudur.",
-                "sudoku-cta": "Google Play'de İncele",
+                "cta-unavailable": "Geçici Olarak Mağaza Dışı",
                 "footer-contact": "İletişim",
-                "footer-email": "E-Posta Gönder",
+                "copy-email-label": "E-posta adresini kopyala",
+                "copy-email-done": "Kopyalandı",
                 "footer-social": "Bizi Takip Edin",
                 "footer-docs": "Yasal Belgeler",
                 "footer-privacy": "Uygulama Gizlilik Politikaları",
@@ -450,28 +482,31 @@
                 "lang-toggle-label": "İngilizceye geç"
             },
             en: {
+                "meta-description": "Nevmara Software - Independent software studio leaving meaningful traces in the digital world.",
                 "skip-content": "Skip to content",
                 "hero-slogan": "Leaving meaningful traces in the digital world.",
+                "hero-subtitle": "Independent Android app and game studio.",
                 "projects-title": "Our Projects",
+                "cat-vakitler": "Android · Worship",
+                "cat-kelamullah": "Android · Worship",
+                "cat-hadis": "Android · Reference",
+                "cat-epilepsi": "Android · Health",
+                "cat-sudoku": "Android · Puzzle",
+                "vakitler-title": "Prayer Times",
                 "vakitler-desc": "Our prayer time app is packed with comprehensive features to help you keep track of your daily prayers easily and without missing a beat.",
-                "vakitler-cta": "View on Google Play",
-                "kelamullah-title": "Kur'an-ı Kerim",
                 "kelamullah-desc": "Read and listen to the Quran, and explore its meaning through word analysis. Features comparative translations, audio recitation, and offline access.",
-                "kelamullah-cta": "View on Google Play",
-                "hadis-title": "Kütüb-i Sitte",
                 "hadis-desc": "Access the most reliable hadith collections of the Islamic world offline; explore hadiths with advanced search and a clean, modern interface.",
-                "hadis-cta": "View on Google Play",
-                "epilepsi-title": "Epilepsi Günlüğü",
+                "epilepsi-title": "Epilepsy Diary",
                 "epilepsi-desc": "Log seizure durations with a single tap, track medication reminders, and manage your health journey safely with calendar analytics.",
-                "epilepsi-cta": "View on Google Play",
+                "sudoku-desc": "Sharpen your logic and unwind with a classic number puzzle game featuring a clean, modern interface designed for puzzle lovers of all ages.",
+                "cta-play": "View on Google Play",
+                "archive-title": "Temporarily Unavailable",
                 "falling-desc": "When there was no place left to live on Earth, the animals took refuge in the clouds. But there’s a problem: the animals are starting to fall from the clouds!",
-                "falling-cta": "Temporarily Unavailable",
                 "ghost-desc": "Embark on an exciting adventure with Great Ghost! Guide a ghost as it navigates through challenging columns.",
-                "ghost-cta": "Temporarily Unavailable",
-                "sudoku-desc": "Give your mind a break and sharpen your logic! Sudoku is a classic number puzzle game designed for puzzle lovers of all ages, featuring a modern and user-friendly interface.",
-                "sudoku-cta": "View on Google Play",
+                "cta-unavailable": "Temporarily Unavailable",
                 "footer-contact": "Contact",
-                "footer-email": "Send an Email",
+                "copy-email-label": "Copy email address",
+                "copy-email-done": "Copied",
                 "footer-social": "Follow Us",
                 "footer-docs": "Legal Documents",
                 "footer-privacy": "App Privacy Policies",
@@ -480,7 +515,7 @@
                 "modal-loading": "Fetching document from server...",
                 "theme-toggle-label": "Switch theme",
                 "close-modal-label": "Close",
-                "lang-toggle-label": "Türkçeye geç"
+                "lang-toggle-label": "Switch to Turkish"
             }
         };
 
@@ -514,6 +549,11 @@
                 }
             });
 
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc && translations[lang]['meta-description']) {
+                metaDesc.setAttribute('content', translations[lang]['meta-description']);
+            }
+
             const langToggle = document.getElementById('lang-toggle');
             langToggle.textContent = lang === 'tr' ? 'EN' : 'TR';
             langToggle.setAttribute('aria-label', translations[lang]['lang-toggle-label']);
@@ -524,11 +564,15 @@
             const closeBtn = document.getElementById('close-privacy-btn');
             closeBtn.setAttribute('aria-label', translations[lang]['close-modal-label']);
 
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            if (copyEmailBtn) {
+                copyEmailBtn.setAttribute('aria-label', translations[lang]['copy-email-label']);
+            }
+
             document.documentElement.lang = lang;
             localStorage.setItem('lang', lang);
 
-            const modal = document.getElementById('privacy-modal');
-            if (modal && !modal.classList.contains('hidden')) {
+            if (typeof isModalOpen !== 'undefined' && isModalOpen) {
                 fetchPrivacy();
             }
         }
@@ -538,23 +582,16 @@
             updateLanguage(currentLang);
         });
 
-        // Başlangıç dilini ayarla
-        updateLanguage(currentLang);
-
         // --- Tema Yönetimi ---
         const htmlEl = document.documentElement;
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeToggleIcon = themeToggleBtn.querySelector('svg');
+        const themeColorMeta = document.getElementById('theme-color-meta');
         
         function updateThemeColor(isDark) {
-            const color = isDark ? '#141218' : '#FEF7FF';
-            let metaThemeColor = document.querySelector('meta[name="theme-color"]:not([media])');
-            if (!metaThemeColor) {
-                metaThemeColor = document.createElement('meta');
-                metaThemeColor.name = 'theme-color';
-                document.head.appendChild(metaThemeColor);
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', isDark ? '#141218' : '#FEF7FF');
             }
-            metaThemeColor.content = color;
         }
 
         const updateThemeIcon = (isDark) => {
@@ -579,6 +616,41 @@
             updateThemeColor(isDark);
         });
 
+        // --- E-posta Kopyalama ---
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyEmailFeedback = document.getElementById('copy-email-feedback');
+        let copyFeedbackTimer = null;
+
+        if (copyEmailBtn && copyEmailFeedback) {
+            copyEmailBtn.addEventListener('click', async () => {
+                const email = 'nevmara@outlook.com';
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(email);
+                    } else {
+                        const tmp = document.createElement('textarea');
+                        tmp.value = email;
+                        tmp.setAttribute('readonly', '');
+                        tmp.style.position = 'fixed';
+                        tmp.style.opacity = '0';
+                        document.body.appendChild(tmp);
+                        tmp.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tmp);
+                    }
+                    copyEmailFeedback.textContent = translations[currentLang]['copy-email-done'];
+                    copyEmailFeedback.classList.remove('hidden');
+                    if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
+                    copyFeedbackTimer = setTimeout(() => {
+                        copyEmailFeedback.classList.add('hidden');
+                        copyEmailFeedback.textContent = '';
+                    }, 2000);
+                } catch {
+                    // Kopyalama başarısızsa sessizce geç.
+                }
+            });
+        }
+
         // --- Gizlilik Modalı Mantığı ---
         const modal = document.getElementById('privacy-modal');
         const panel = document.getElementById('modal-panel');
@@ -587,6 +659,9 @@
         const backdrop = document.getElementById('modal-backdrop');
         const contentArea = document.getElementById('privacy-content-area');
         let lastFocusedElement = null;
+        let closeModalTimer = null;
+        let pushedPrivacyHistory = false;
+        let isModalOpen = false;
 
         async function fetchPrivacy() {
             try {
@@ -599,13 +674,21 @@
                 const res = await fetch(fileName);
                 
                 if (res.ok) {
-                    const text = await res.text();
+                    const rawText = await res.text();
+                    // Modal başlığı zaten üst barda yer aldığı için baştaki tekil # başlığını kaldır
+                    const text = rawText.replace(/^#\s+[^\r\n]+\r?\n+/, '');
                     if (typeof marked !== 'undefined') {
-                        // Bağlantıların yeni sekmede açılmasını sağla
                         const renderer = new marked.Renderer();
-                        renderer.link = ({ href, title, text }) => {
+                        renderer.heading = function ({ tokens, depth }) {
+                            const level = Math.min(depth + 1, 6);
+                            const parsed = this.parser.parseInline(tokens);
+                            return `<h${level}>${parsed}</h${level}>`;
+                        };
+                        renderer.link = ({ href, title, text: linkText }) => {
                             const titleAttr = title ? ` title="${title}"` : '';
-                            return `<a href="${href}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}</a>`;
+                            const isExternal = /^https?:\/\//i.test(href || '');
+                            const extAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+                            return `<a href="${href}"${titleAttr}${extAttrs}>${linkText}</a>`;
                         };
                         contentArea.innerHTML = marked.parse(text, { renderer });
                     } else {
@@ -625,7 +708,14 @@
 
         function toggleModal(show, updateHistory = true) {
             if (show) {
-                lastFocusedElement = document.activeElement;
+                if (closeModalTimer) {
+                    clearTimeout(closeModalTimer);
+                    closeModalTimer = null;
+                }
+                if (!isModalOpen) {
+                    lastFocusedElement = document.activeElement;
+                }
+                isModalOpen = true;
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 document.body.style.overflow = 'hidden';
@@ -638,28 +728,46 @@
                     closeBtn.focus();
                 });
 
-                if (updateHistory && window.location.hash !== '#privacy') {
+                if (updateHistory && window.location.hash.toLowerCase() !== '#privacy') {
                     history.pushState({ modalOpen: true }, '', '#privacy');
+                    pushedPrivacyHistory = true;
                 }
             } else {
+                if (!isModalOpen && modal.classList.contains('hidden')) return;
+                isModalOpen = false;
                 panel.classList.add('translate-y-full');
                 backdrop.classList.remove('opacity-100');
                 backdrop.classList.add('opacity-0');
                 
-                setTimeout(() => {
+                if (closeModalTimer) clearTimeout(closeModalTimer);
+                closeModalTimer = setTimeout(() => {
                     modal.classList.add('hidden');
                     modal.classList.remove('flex');
                     document.body.style.overflow = '';
+                    closeModalTimer = null;
                     if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
                         lastFocusedElement.focus();
                     }
                 }, 500);
 
-                if (updateHistory && window.location.hash === '#privacy') {
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                if (updateHistory) {
+                    if (pushedPrivacyHistory && window.location.hash.toLowerCase() === '#privacy') {
+                        pushedPrivacyHistory = false;
+                        history.back();
+                    } else {
+                        const url = new URL(window.location.href);
+                        url.searchParams.delete('open');
+                        if (url.hash.toLowerCase() === '#privacy') {
+                            url.hash = '';
+                        }
+                        history.replaceState(null, '', url.pathname + url.search + url.hash);
+                    }
                 }
             }
         }
+
+        // Başlangıç dilini ayarla
+        updateLanguage(currentLang);
 
         openBtn.addEventListener('click', () => toggleModal(true));
         closeBtn.addEventListener('click', () => toggleModal(false));
@@ -680,16 +788,17 @@
         // Tarayıcı Geri/İleri tuşunu yakala (Popstate)
         window.addEventListener('popstate', () => {
             const isPrivacyHash = window.location.hash.toLowerCase() === '#privacy';
-            if (isPrivacyHash && modal.classList.contains('hidden')) {
+            if (isPrivacyHash && !isModalOpen) {
                 toggleModal(true, false);
-            } else if (!isPrivacyHash && !modal.classList.contains('hidden')) {
+            } else if (!isPrivacyHash && isModalOpen) {
+                pushedPrivacyHistory = false;
                 toggleModal(false, false);
             }
         });
 
         // ESC ve Tab tuşu kontrolü (Erişilebilirlik odak tuzağı)
         document.addEventListener('keydown', (e) => {
-            if (modal.classList.contains('hidden')) return;
+            if (!isModalOpen) return;
 
             if (e.key === 'Escape') {
                 toggleModal(false);

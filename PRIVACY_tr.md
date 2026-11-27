@@ -40,7 +40,7 @@ Eğer kullandığınız uygulamada reklam gösterimi veya analiz altyapısı mev
 Kullandığımız üçüncü taraf hizmet sağlayıcıların gizlilik politikalarına aşağıdan ulaşabilirsiniz:
 * [Google Play Hizmetleri](https://policies.google.com/privacy)
 * [Google AdMob](https://support.google.com/admob/answer/6128543)
-* [Unity Analytics ve Unity Ads](https://unity3d.com/legal/privacy-policy)
+* [Unity Analytics ve Unity Ads](https://unity.com/legal/privacy-policy)
 
 ### 2. Üyelik ve Hesap Gerektiren Uygulamalar
 Eğer kullandığınız uygulama sizden bir profil oluşturmanızı veya giriş yapmanızı talep ediyorsa (örn. e-posta adresi, kullanıcı adı), sağladığınız bu kişisel veriler yalnızca hesabınızın yönetilmesi, uygulama içi ilerlemelerinizin kaydedilmesi ve size hizmet sunulabilmesi amacıyla toplanır ve işlenir.

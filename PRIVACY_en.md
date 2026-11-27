@@ -40,7 +40,7 @@ If the application you are using contains advertisements or analytics infrastruc
 You can access the privacy policies of the third-party service providers we use below:
 * [Google Play Services](https://policies.google.com/privacy)
 * [Google AdMob](https://support.google.com/admob/answer/6128543)
-* [Unity Analytics and Unity Ads](https://unity3d.com/legal/privacy-policy)
+* [Unity Analytics and Unity Ads](https://unity.com/legal/privacy-policy)
 
 ### 2. Applications Requiring Membership and Accounts
 If the application you are using requires you to create a profile or log in (e.g., email address, username), this personal data you provide is collected and processed solely for the purposes of managing your account, saving your in-app progress, and providing the service to you.

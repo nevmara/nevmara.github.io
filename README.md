@@ -50,8 +50,8 @@ Bu repo; geliştirici kimliğini, üretilen uygulamaları ve iletişim kanallar�
 │  ├─ apple-touch-icon.png
 │  ├─ icon-192.png
 │  ├─ icon-512.png
+│  ├─ icon-maskable-512.png
 │  ├─ og-image.jpg
-│  ├─ og-image.webp
 │  ├─ vakitler.webp
 │  ├─ kelamullah.webp
 │  ├─ hadis.webp
@@ -105,7 +105,7 @@ Sayfayı "Uygulama Gizlilik Politikaları" modalı açık başlayacak şekilde a
 
 - Metinler ve UI: `index.html`
 - Gizlilik içerikleri: `PRIVACY_tr.md`, `PRIVACY_en.md`
-- Sosyal/SEO görseli: `images/og-image.webp`
+- Sosyal/SEO görseli: `images/og-image.jpg`
 - Uygulama kart görselleri: `images/` altındaki ilgili WebP dosyaları
 - PWA ikonları: `images/icon-192.png`, `images/icon-512.png`
 

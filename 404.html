@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#FEF7FF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" id="theme-color-meta" content="#FEF7FF">
     <title>Sayfa Bulunamadı - Nevmara Software</title>
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -17,46 +16,136 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --md-sys-color-primary: #6750A4;
-            --md-sys-color-on-primary: #FFFFFF;
-            --md-sys-color-surface: #FEF7FF;
-            --md-sys-color-on-surface: #1D1B20;
-            --md-sys-color-on-surface-variant: #49454F;
+            color-scheme: light;
+            --md-sys-color-primary: 103 80 164;
+            --md-sys-color-on-primary: 255 255 255;
+            --md-sys-color-surface: 254 247 255;
+            --md-sys-color-on-surface: 29 27 32;
+            --md-sys-color-on-surface-variant: 73 69 79;
         }
         .dark {
-            --md-sys-color-primary: #D0BCFF;
-            --md-sys-color-on-primary: #381E72;
-            --md-sys-color-surface: #141218;
-            --md-sys-color-on-surface: #E6E1E5;
-            --md-sys-color-on-surface-variant: #CAC4D0;
+            color-scheme: dark;
+            --md-sys-color-primary: 208 188 255;
+            --md-sys-color-on-primary: 56 30 114;
+            --md-sys-color-surface: 20 18 24;
+            --md-sys-color-on-surface: 230 225 229;
+            --md-sys-color-on-surface-variant: 202 196 208;
         }
         body {
-            background-color: var(--md-sys-color-surface);
-            color: var(--md-sys-color-on-surface);
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: rgb(var(--md-sys-color-surface));
+            color: rgb(var(--md-sys-color-on-surface));
+            transition: background-color 0.5s cubic-bezier(0.2, 0, 0, 1), color 0.5s ease;
         }
     </style>
     <script>
         if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
+            const themeMeta = document.getElementById('theme-color-meta');
+            if (themeMeta) themeMeta.setAttribute('content', '#141218');
         }
     </script>
 </head>
-<body class="min-h-screen flex flex-col justify-center items-center text-center px-6">
-    <div class="max-w-md mx-auto">
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between px-6">
+    <header class="max-w-7xl w-full mx-auto pt-6 flex justify-end items-center gap-2">
+        <button id="lang-toggle" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-xs font-bold uppercase tracking-widest text-md-primary hover:text-md-onSurface transition-colors px-3 rounded-full" aria-label="İngilizceye geç">EN</button>
+        <button id="theme-toggle" class="w-11 h-11 inline-flex items-center justify-center text-md-onSurfaceVariant hover:text-md-primary transition-colors rounded-full" aria-label="Temayı Değiştir">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+        </button>
+    </header>
+
+    <main class="max-w-md mx-auto text-center my-auto py-12">
         <a href="/" class="inline-block mb-8">
             <img src="/logo.svg" alt="Nevmara Logo" width="64" height="64" class="w-16 h-16 mx-auto rounded-2xl shadow-sm">
         </a>
         <h1 class="font-display text-7xl font-bold mb-4 text-md-primary">404</h1>
-        <h2 class="text-2xl font-semibold mb-3">Sayfa Bulunamadı / Page Not Found</h2>
-        <p class="text-md-onSurfaceVariant mb-8 leading-relaxed">
+        <h2 id="error-heading" class="text-2xl font-semibold mb-3">Sayfa Bulunamadı</h2>
+        <p id="error-desc" class="text-md-onSurfaceVariant mb-8 leading-relaxed">
             Aradığınız sayfa mevcut değil veya taşınmış olabilir.
-            <br>
-            <span class="text-sm opacity-80">The page you are looking for doesn't exist or has been moved.</span>
         </p>
-        <a href="/" class="inline-flex items-center gap-2 bg-md-primary text-md-onPrimary rounded-full px-8 py-3.5 text-sm font-bold shadow-md hover:opacity-90 transition-opacity">
-            Ana Sayfaya Dön / Go to Homepage
+        <a id="home-link" href="/" class="inline-flex items-center justify-center min-h-[44px] gap-2 bg-md-primary text-md-onPrimary rounded-full px-8 py-3 text-sm font-bold shadow-md hover:opacity-90 transition-opacity">
+            Ana Sayfaya Dön
         </a>
-    </div>
+    </main>
+
+    <footer class="py-6 text-center text-xs text-md-onSurfaceVariant font-semibold tracking-wide">
+        © 2026 Nevmara Software
+    </footer>
+
+    <script>
+        const i18n404 = {
+            tr: {
+                title: 'Sayfa Bulunamadı - Nevmara Software',
+                heading: 'Sayfa Bulunamadı',
+                desc: 'Aradığınız sayfa mevcut değil veya taşınmış olabilir.',
+                home: 'Ana Sayfaya Dön',
+                langBtn: 'EN',
+                langAria: 'İngilizceye geç',
+                themeAria: 'Temayı Değiştir'
+            },
+            en: {
+                title: 'Page Not Found - Nevmara Software',
+                heading: 'Page Not Found',
+                desc: "The page you are looking for doesn't exist or has been moved.",
+                home: 'Go to Homepage',
+                langBtn: 'TR',
+                langAria: 'Switch to Turkish',
+                themeAria: 'Switch theme'
+            }
+        };
+
+        function getInitialLang() {
+            const p = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+            if (p === 'tr' || p === 'en') return p;
+            const saved = localStorage.getItem('lang');
+            if (saved === 'tr' || saved === 'en') return saved;
+            if (navigator.language && !navigator.language.toLowerCase().startsWith('tr')) return 'en';
+            return 'tr';
+        }
+
+        let currentLang = getInitialLang();
+        const langToggle = document.getElementById('lang-toggle');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('svg');
+        const themeMeta = document.getElementById('theme-color-meta');
+
+        function applyLang(lang) {
+            const t = i18n404[lang];
+            document.documentElement.lang = lang;
+            document.title = t.title;
+            document.getElementById('error-heading').textContent = t.heading;
+            document.getElementById('error-desc').textContent = t.desc;
+            document.getElementById('home-link').textContent = t.home;
+            langToggle.textContent = t.langBtn;
+            langToggle.setAttribute('aria-label', t.langAria);
+            themeToggle.setAttribute('aria-label', t.themeAria);
+            localStorage.setItem('lang', lang);
+        }
+
+        function syncThemeIcon(isDark) {
+            themeIcon.innerHTML = isDark
+                ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>'
+                : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>';
+            if (themeMeta) {
+                themeMeta.setAttribute('content', isDark ? '#141218' : '#FEF7FF');
+            }
+        }
+
+        applyLang(currentLang);
+        syncThemeIcon(document.documentElement.classList.contains('dark'));
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            applyLang(currentLang);
+        });
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            syncThemeIcon(isDark);
+        });
+    </script>
 </body>
 </html>
