@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nevmara-site-v6';
+const CACHE_NAME = 'nevmara-site-v7';
 const APP_SHELL = [
   './',
   './index.html',
